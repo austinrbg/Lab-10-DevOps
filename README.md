@@ -82,6 +82,7 @@ Final.
 | `Guias/CLASE-U3-Parte2-SSH-Bastion.md` | **Guion docente** de 3.3/3.4 (minuto a minuto + Lab 11) |
 | `Guias/CLASE-U3-Parte3-Orquestacion.md` | **Guion docente** de 3.5 (minuto a minuto + Lab 12) |
 | `Guias/GUIA-ESTUDIO-U3-LAN-Monitoreo.md` | **Guía del estudiante** de 3.1/3.2 (repaso + banco de preguntas con respuestas) |
+| `Guias/DEMO-PT-PROMPT-A-PROMPT.md` | **Guion docente probado**: demo en vivo de Packet Tracer armada con `pktctl` desde Claude Desktop/OpenCode (VLSM, DHCP, rutas, DNS, HTTP), prompt por prompt y con las salidas reales |
 
 ### Sesión de cierre — DevOps (`DevOps/`)
 
