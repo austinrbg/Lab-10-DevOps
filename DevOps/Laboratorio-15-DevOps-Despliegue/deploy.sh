@@ -53,7 +53,8 @@ if [[ -s "$LAST_GOOD_FILE" ]]; then
 fi
 
 echo "Construyendo $IMAGE"
-docker build --build-arg "APP_VERSION=$TAG" --tag "$IMAGE" app/
+# Rebuild from the current source; the lab deliberately mutates app.py between deploys.
+docker build --no-cache --build-arg "APP_VERSION=$TAG" --tag "$IMAGE" app/
 docker push "$IMAGE"
 
 if ! TAG="$TAG" docker compose up -d --force-recreate; then

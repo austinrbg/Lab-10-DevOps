@@ -1,10 +1,8 @@
 # Entrega — Laboratorio 15: PagosYA y despliegue
 
 **Estudiante:** ____________________  
-**Fecha de ejecución local:** ____________________  
-**Entorno:** Linux / macOS / WSL: ____________________
-
-> Este documento prepara el informe y el script. La ejecución Docker local no se pudo realizar en este equipo porque no están disponibles `docker` ni un shell Bash/WSL funcionales. Por eso, los valores de tiempos, salidas del registry y capturas que requieren correr Docker están marcados como pendientes; no se inventaron. Ejecuta el procedimiento en una máquina con Docker Compose v2 para completar esos campos.
+**Fecha de ejecución local:** 2026-12-01 (CachyOS, Docker Engine 29.9.3, Compose v2 5.7.0)
+**Entorno:** CachyOS Linux, Bash
 
 ## 1. Bitácora de la práctica
 
@@ -12,17 +10,17 @@ El tag por defecto del script es el hash corto de siete caracteres del commit ac
 
 | Paso | Acción y comando | Resultado/evidencia de esta ejecución |
 |---|---|---|
-| 0 | Iniciar registry: `docker run -d --name registry -p 127.0.0.1:5000:5000 registry:2` | Pendiente: ID del contenedor y `docker ps`. |
-| 1 | Elegir tag: `TAG=v1` | Pendiente: anotar tag utilizado. |
-| 2 | Construir imagen con `APP_VERSION`: `docker build --build-arg APP_VERSION="$TAG" -t localhost:5000/pagosya-api:$TAG app/` | Pendiente: salida de build. |
-| 3 | Verificar versión horneada: `docker run --rm localhost:5000/pagosya-api:$TAG cat /app/VERSION` | Pendiente: debe imprimir el tag. |
-| 4 | Publicar y listar: `docker push localhost:5000/pagosya-api:$TAG` y `curl -s localhost:5000/v2/_catalog` | Pendiente: digest y catálogo. |
-| 5 | Desplegar explícitamente: `TAG="$TAG" docker compose up -d` | Pendiente: contenedor y `docker port`. |
-| 6 | Smoke test: `curl -fsS localhost:8080/` | Pendiente: debe mostrar `PagosYA api <tag>`. |
-| 7 | Guardar versión buena: `echo "$TAG" > .last-good` | Pendiente: contenido real de `.last-good`. |
-| 8 | Romper el puerto de la app, construir y desplegar `v2` siguiendo el paso 8 del README | Pendiente: registrar el fallo y salida de `docker port`. No edites el archivo hasta haber guardado la versión buena. |
-| 9 | Rollback: `TAG=$(cat .last-good) docker compose up -d`; medir desde el inicio hasta que el smoke vuelva a responder | Pendiente: tiempo medido y respuesta de la versión anterior. |
-| 10 | Listar tags: `curl -s localhost:5000/v2/pagosya-api/tags/list` | Pendiente: salida con el tag bueno y el fallido. |
+| 0 | Iniciar registry: `docker run -d --name registry -p 127.0.0.1:5000:5000 registry:2` | Iniciado; ID `9bbb40b050aa`, estado `Up`, publicado en `127.0.0.1:5000->5000/tcp`. |
+| 1 | Elegir tags | Bueno: `lab15-v1-3ffa9d5`; bueno final verificado: `lab15-v1b-3ffa9d5`; fallo manual: `lab15-v2-puerto9000`; fallo del script: `lab15-script-falla-2`. |
+| 2 | Construir imagen con `APP_VERSION` | Build correcto; imagen buena final publicada con digest `sha256:8b33836bc8387b16954e4896de093d4b08b50eb8a987f5fcefdd4138a8bad0f5`. |
+| 3 | Verificar versión horneada: `docker run --rm ... cat /app/VERSION` | Imprimió `lab15-v1b-3ffa9d5`. Se verificó también que la app sana escucha en el puerto interno 8000. |
+| 4 | Publicar y listar | Catálogo: `{"repositories":["pagosya-api"]}`. Tags al terminar: `lab15-v1-3ffa9d5`, `lab15-v2-puerto9000`, `lab15-v1b-3ffa9d5`, `lab15-script-falla-2`. |
+| 5 | Desplegar explícitamente con Compose | Contenedor `laboratorio-15-devops-despliegue-api-1`; `8000/tcp -> 0.0.0.0:8080` y `[::]:8080`. `ss` mostró el registry en `127.0.0.1:5000` y la app en `0.0.0.0:8080`. |
+| 6 | Smoke test verde | `PagosYA api lab15-v1b-3ffa9d5`; `/health` respondió `ok`. |
+| 7 | Guardar versión buena | `.last-good`: `lab15-v1b-3ffa9d5`. |
+| 8 | Desplegar la app que escucha en 9000, conservando el mapeo a 8000 | Smoke fallido: `curl` exit `56`, HTTP `000`, `Recv failure: Connection reset by peer`. `docker port` confirmó que el host 8080 sigue mapeando al 8000 interno. |
+| 9 | Rollback manual cronometrado hasta que el smoke confirmó la versión previa | `compose up` + smoke: **1,143 ms**. Volvió `PagosYA api lab15-v1-3ffa9d5`. |
+| 10 | Listar tags | Registry conservó ambos escenarios fallidos junto a las versiones buenas; salida completa en `evidencias/ejecucion-local.txt`. |
 
 La automatización del paso 11 está en [`deploy.sh`](deploy.sh). Desde esta carpeta, con el registry local activo:
 
@@ -32,7 +30,9 @@ chmod +x deploy.sh
 cat .last-good
 ```
 
-Para comprobar el rollback automático, guarda primero `v1` como versión buena, rompe el puerto interno en `app/app.py`, crea un commit y ejecuta `./deploy.sh v2`. Debe terminar con código `1` y volver a servir la versión guardada. Luego restaura `app.py` y confirma que el smoke responde correctamente.
+`deploy.sh lab15-v1b-3ffa9d5` terminó en verde con código `0`. Luego se cambió temporalmente el listener de `app/app.py` a 9000 y se ejecutó `deploy.sh lab15-script-falla-2`: smoke fallido, rollback a `lab15-v1b-3ffa9d5` confirmado por el script y código de salida `1`. Se restauró `app.py`; al terminar, `/` sirve `PagosYA api lab15-v1b-3ffa9d5` y `/health` responde `ok`.
+
+Durante la práctica hubo dos errores observados y corregidos: el primer `curl` inmediato tras `compose up` llegó antes de que la API estuviera lista (reset transitorio; al esperar disponibilidad el smoke pasó), y una capa reutilizada en una reconstrucción apuntó un tag bueno a la app con puerto 9000. Se cambió `deploy.sh` para construir sin caché, se validó de nuevo y se volvió a publicar `lab15-v1-3ffa9d5` desde la imagen buena. La bitácora conserva las salidas iniciales y las pruebas corregidas.
 
 ## 2. Mapa de los cinco flujos de red
 
@@ -50,15 +50,17 @@ El registry local se enlaza a `127.0.0.1:5000`, así que solo el host puede acce
 
 Captura o salida de terminal para cada comprobación:
 
-- [ ] `docker ps --filter name=registry` y `curl -s localhost:5000/v2/_catalog`.
-- [ ] `docker run ... cat /app/VERSION` y `curl localhost:8080/` con el tag real.
-- [ ] `docker port <contenedor>` y `ss -ltnp | grep -E ':(5000|8080)'` (en Linux/WSL).
-- [ ] Smoke fallido tras desplegar el puerto incorrecto, con código de salida.
-- [ ] Tiempo cronometrado del rollback y respuesta de la versión anterior.
-- [ ] `curl -s localhost:5000/v2/pagosya-api/tags/list` mostrando ambos tags.
-- [ ] Ejecución local del script en verde y ejecución de rollback en rojo.
+- [x] `docker ps --filter name=registry` y catálogo del registry.
+- [x] Versión horneada, smoke verde, puertos y salud.
+- [x] `docker port` y `ss` con puertos 5000/8080.
+- [x] Smoke fallido con salida 56/HTTP 000 al usar el puerto interno incorrecto.
+- [x] Rollback cronometrado: 1,143 ms; respuesta de la versión buena.
+- [x] Catálogo de tags al final: contiene ambos tags fallidos y las versiones buenas.
+- [x] `deploy.sh` ejecutado verde (0) y con rollback automático (1).
 
-**Valores medidos:** tiempo de rollback: __________; tag bueno: __________; tag fallido: __________.
+Las salidas completas de terminal se guardaron en [`evidencias/ejecucion-local.txt`](evidencias/ejecucion-local.txt).
+
+**Valores medidos:** tiempo de rollback: **1,143 ms**; tag bueno activo: **`lab15-v1b-3ffa9d5`**; tags fallidos: **`lab15-v2-puerto9000`**, **`lab15-script-falla-2`**.
 
 ## 4. Postmortem del caso PagosYA
 
@@ -89,7 +91,7 @@ Captura o salida de terminal para cada comprobación:
 - Ejecutar smoke test en `localhost:8080` antes de registrar el tag como bueno.
 - Fijar dependencias y repetir el mismo build desde el repositorio.
 
-**Comparación:** el incidente de referencia duró 3 h 50 min. El tiempo real del rollback local debe completarse después de ejecutar el laboratorio: __________. No se reemplaza ese dato por el valor teórico de “segundos”.
+**Comparación:** el incidente de referencia duró 3 h 50 min; el rollback local medido tardó **1,143 ms** desde el inicio de `compose up` hasta el smoke de la versión buena.
 
 ## 5. Repositorio y pipeline local
 
@@ -99,16 +101,17 @@ El repositorio incluye [`deploy.sh`](deploy.sh). El historial se adjunta al ejec
 git log --oneline
 ```
 
-Ejecución verde local: pendiente de Docker.  
-Ejecución roja local: pendiente de provocar el fallo y registrar salida/código.  
-Tag de la ejecución: __________.  
-Código de salida del fallo: __________.
+Ejecución verde local: `OK lab15-v1b-3ffa9d5` (código `0`).
+
+Ejecución con fallo local: smoke fallido y `Rollback OK: lab15-v1b-3ffa9d5` (código `1`).
+
+Tag bueno final: `lab15-v1b-3ffa9d5`; tag fallido del script: `lab15-script-falla-2`.
 
 ## 6. GitHub Actions
 
 Workflow: [`.github/workflows/pagosya.yml`](../../.github/workflows/pagosya.yml).
 
-- [Ejecución verde restaurada](https://github.com/austinrbg/Lab-10-DevOps/actions/runs/46734534618)
+- [Ejecución verde restaurada](https://github.com/austinrbg/Lab-10-DevOps/actions/runs/46735569733)
 - [Ejecución roja del smoke test](https://github.com/austinrbg/Lab-10-DevOps/actions/runs/46734524581)
 
 La ejecución roja fue intencional: se cambió temporalmente el texto esperado por el smoke test; después se restauró el workflow y el run del commit final volvió a verde. La explicación de triggers, concurrencia, `GITHUB_TOKEN`, tag, smoke y publicación está en la sección “Implementación en este repositorio” del README del laboratorio.

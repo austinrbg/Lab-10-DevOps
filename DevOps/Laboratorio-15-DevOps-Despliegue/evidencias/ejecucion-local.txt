@@ -1,0 +1,392 @@
+Fecha local: 2026-12-01 16:52:01 EST
+Versiones: Docker version 29.9.3, build 5457199aa5
+Docker Compose version 5.7.0
+Unable to find image 'registry:2' locally
+2: Pulling from library/registry
+6d464ea18732: Pulling fs layer
+3493bf46cdec: Pulling fs layer
+bbbdd6c6894b: Pulling fs layer
+8e82f80af0de: Pulling fs layer
+44cf07d57ee4: Pulling fs layer
+32a76c78501f: Download complete
+6d464ea18732: Download complete
+b537bf6d1146: Download complete
+3493bf46cdec: Download complete
+bbbdd6c6894b: Download complete
+8e82f80af0de: Download complete
+44cf07d57ee4: Download complete
+44cf07d57ee4: Pull complete
+bbbdd6c6894b: Pull complete
+3493bf46cdec: Pull complete
+8e82f80af0de: Pull complete
+6d464ea18732: Pull complete
+Digest: sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
+Status: Downloaded newer image for registry:2
+9bbb40b050aa02aef4676a661a58670c1bd5b834172e655d6eb60d0c31d7ac74
+registry: 9bbb40b050aa registry Up Less than a second 127.0.0.1:5000->5000/tcp
+TAG bueno: lab15-v1-3ffa9d5
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  3.584kB
+Step 1/7 : FROM python:3.11-slim
+ ---> da047cb8f9d1
+Step 2/7 : ARG APP_VERSION=dev
+ ---> Running in 3df41f737bc1
+ ---> Removed intermediate container 3df41f737bc1
+ ---> 8487a651d337
+Step 3/7 : WORKDIR /app
+ ---> Running in cc7e225f2de0
+ ---> Removed intermediate container cc7e225f2de0
+ ---> 570d09287caa
+Step 4/7 : COPY app.py .
+ ---> 6cac25b5036e
+Step 5/7 : RUN echo "$APP_VERSION" > VERSION
+ ---> Running in 0a9297791d40
+ ---> Removed intermediate container 0a9297791d40
+ ---> 5978d19004a7
+Step 6/7 : EXPOSE 8000
+ ---> Running in a96e548ff09b
+ ---> Removed intermediate container a96e548ff09b
+ ---> 556d19dfd129
+Step 7/7 : CMD ["python", "app.py"]
+ ---> Running in 04354a97e2f3
+ ---> Removed intermediate container 04354a97e2f3
+ ---> 9ee48878d2d8
+Successfully built 9ee48878d2d8
+Successfully tagged localhost:5000/pagosya-api:lab15-v1-3ffa9d5
+lab15-v1-3ffa9d5
+The push refers to repository [localhost:5000/pagosya-api]
+7c52d12ffb26: Waiting
+4609a3b04da9: Waiting
+0526d5e29bf3: Pushed
+41e7217c2e50: Pushed
+7c52d12ffb26: Pushed
+4609a3b04da9: Pushed
+1b5e9f9fd456: Pushed
+58abdd9670ca: Pushed
+6b37362b3da7: Pushed
+lab15-v1-3ffa9d5: digest: sha256:9ee48878d2d8d10aba55e0339b886fc61db88e1639d3e1d50c56c48f5273bee5 size: 1830
+{"repositories":["pagosya-api"]}
+
+ Network laboratorio-15-devops-despliegue_default Creating 
+ Network laboratorio-15-devops-despliegue_default Creating 
+ Network laboratorio-15-devops-despliegue_default Created 
+ Network laboratorio-15-devops-despliegue_default Created 
+ Container laboratorio-15-devops-despliegue-api-1 Creating 
+ Container laboratorio-15-devops-despliegue-api-1 Created 
+ Container laboratorio-15-devops-despliegue-api-1 Starting 
+ Container laboratorio-15-devops-despliegue-api-1 Started 
+NAME                                     IMAGE                                         COMMAND           SERVICE   CREATED                  STATUS                  PORTS
+laboratorio-15-devops-despliegue-api-1   localhost:5000/pagosya-api:lab15-v1-3ffa9d5   "python app.py"   api       Less than a second ago   Up Less than a second   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+8000/tcp -> 0.0.0.0:8080
+8000/tcp -> [::]:8080
+{"name":"pagosya-api","tags":["lab15-v1-3ffa9d5"]}
+
+{"repositories":["pagosya-api"]}
+
+curl: (56) Recv failure: Connection reset by peer
+
+===== Reintento con espera de disponibilidad =====
+{}
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  3.584kB
+Step 1/7 : FROM python:3.11-slim
+ ---> da047cb8f9d1
+Step 2/7 : ARG APP_VERSION=dev
+ ---> Using cache
+ ---> 8487a651d337
+Step 3/7 : WORKDIR /app
+ ---> Using cache
+ ---> 570d09287caa
+Step 4/7 : COPY app.py .
+ ---> Using cache
+ ---> 6cac25b5036e
+Step 5/7 : RUN echo "$APP_VERSION" > VERSION
+ ---> Using cache
+ ---> 5978d19004a7
+Step 6/7 : EXPOSE 8000
+ ---> Using cache
+ ---> 556d19dfd129
+Step 7/7 : CMD ["python", "app.py"]
+ ---> Using cache
+ ---> 9ee48878d2d8
+Successfully built 9ee48878d2d8
+Successfully tagged localhost:5000/pagosya-api:lab15-v1-3ffa9d5
+The push refers to repository [localhost:5000/pagosya-api]
+41e7217c2e50: Layer already exists
+7c52d12ffb26: Layer already exists
+1b5e9f9fd456: Layer already exists
+4609a3b04da9: Layer already exists
+0526d5e29bf3: Layer already exists
+6b37362b3da7: Layer already exists
+58abdd9670ca: Layer already exists
+lab15-v1-3ffa9d5: digest: sha256:9ee48878d2d8d10aba55e0339b886fc61db88e1639d3e1d50c56c48f5273bee5 size: 1830
+{"repositories":["pagosya-api"]}
+
+ Container laboratorio-15-devops-despliegue-api-1 Recreate 
+ Container laboratorio-15-devops-despliegue-api-1 Recreated 
+ Container laboratorio-15-devops-despliegue-api-1 Starting 
+ Container laboratorio-15-devops-despliegue-api-1 Started 
+Smoke verde: PagosYA api lab15-v1-3ffa9d5
+ok
+
+8000/tcp -> 0.0.0.0:8080
+8000/tcp -> [::]:8080
+LISTEN 0      4096         0.0.0.0:8080       0.0.0.0:*   
+LISTEN 0      4096       127.0.0.1:5000       0.0.0.0:*   
+LISTEN 0      4096            [::]:8080          [::]:*   
+last-good: lab15-v1-3ffa9d5
+
+===== Escenario manual fallido + rollback cronometrado =====
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  3.584kB
+Step 1/7 : FROM python:3.11-slim
+ ---> da047cb8f9d1
+Step 2/7 : ARG APP_VERSION=dev
+ ---> Using cache
+ ---> 8487a651d337
+Step 3/7 : WORKDIR /app
+ ---> Using cache
+ ---> 570d09287caa
+Step 4/7 : COPY app.py .
+ ---> 58c4e8a8c164
+Step 5/7 : RUN echo "$APP_VERSION" > VERSION
+ ---> Running in 3480ad3ab1ba
+ ---> Removed intermediate container 3480ad3ab1ba
+ ---> 3eef209adb08
+Step 6/7 : EXPOSE 8000
+ ---> Running in 6ab395df1bee
+ ---> Removed intermediate container 6ab395df1bee
+ ---> 93adef501914
+Step 7/7 : CMD ["python", "app.py"]
+ ---> Running in 1f81008bdd26
+ ---> Removed intermediate container 1f81008bdd26
+ ---> 08cf44a63e2a
+Successfully built 08cf44a63e2a
+Successfully tagged localhost:5000/pagosya-api:lab15-v2-puerto9000
+The push refers to repository [localhost:5000/pagosya-api]
+0526d5e29bf3: Layer already exists
+6b37362b3da7: Layer already exists
+41e7217c2e50: Layer already exists
+58abdd9670ca: Layer already exists
+7c52d12ffb26: Layer already exists
+9ff303a59113: Pushed
+2b53197b05e6: Pushed
+lab15-v2-puerto9000: digest: sha256:08cf44a63e2aa36202d61cab0ec03286aeee60f25f8821cf8d923c10447c653c size: 1830
+ Container laboratorio-15-devops-despliegue-api-1 Recreate 
+ Container laboratorio-15-devops-despliegue-api-1 Recreated 
+ Container laboratorio-15-devops-despliegue-api-1 Starting 
+ Container laboratorio-15-devops-despliegue-api-1 Started 
+curl: (56) Recv failure: Connection reset by peer
+HTTP=000
+Smoke fallido: exit=56; cuerpo=
+Puerto publicado del servicio con app rota:
+8000/tcp -> 0.0.0.0:8080
+8000/tcp -> [::]:8080
+Inicio medición: 2026-12-01 16:53:17.702 EST
+ Container laboratorio-15-devops-despliegue-api-1 Recreate 
+ Container laboratorio-15-devops-despliegue-api-1 Recreated 
+ Container laboratorio-15-devops-despliegue-api-1 Starting 
+ Container laboratorio-15-devops-despliegue-api-1 Started 
+Fin medición: 2026-12-01 16:53:18.850 EST
+Tiempo medido (compose up + smoke): 1143 ms
+Respuesta restaurada: PagosYA api lab15-v1-3ffa9d5
+
+===== deploy.sh en verde =====
+Construyendo localhost:5000/pagosya-api:lab15-v1-3ffa9d5
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  3.584kB
+Step 1/7 : FROM python:3.11-slim
+ ---> da047cb8f9d1
+Step 2/7 : ARG APP_VERSION=dev
+ ---> Using cache
+ ---> 8487a651d337
+Step 3/7 : WORKDIR /app
+ ---> Using cache
+ ---> 570d09287caa
+Step 4/7 : COPY app.py .
+ ---> Using cache
+ ---> 58c4e8a8c164
+Step 5/7 : RUN echo "$APP_VERSION" > VERSION
+ ---> Running in 5f417c9155e9
+ ---> Removed intermediate container 5f417c9155e9
+ ---> 9110534afdf0
+Step 6/7 : EXPOSE 8000
+ ---> Running in eb7e4d496e31
+ ---> Removed intermediate container eb7e4d496e31
+ ---> c25ce6b0a2d4
+Step 7/7 : CMD ["python", "app.py"]
+ ---> Running in a3e7dea2f9a3
+ ---> Removed intermediate container a3e7dea2f9a3
+ ---> aac24304344e
+Successfully built aac24304344e
+Successfully tagged localhost:5000/pagosya-api:lab15-v1-3ffa9d5
+The push refers to repository [localhost:5000/pagosya-api]
+7c52d12ffb26: Layer already exists
+9ff303a59113: Layer already exists
+83d84eab80b9: Pushed
+0526d5e29bf3: Layer already exists
+41e7217c2e50: Layer already exists
+58abdd9670ca: Layer already exists
+6b37362b3da7: Layer already exists
+lab15-v1-3ffa9d5: digest: sha256:aac24304344ef2cb31edbcb68c2e553bec05724d0abbbd96a0741761f84f1e6e size: 1830
+ Container laboratorio-15-devops-despliegue-api-1 Recreate 
+ Container laboratorio-15-devops-despliegue-api-1 Recreated 
+ Container laboratorio-15-devops-despliegue-api-1 Starting 
+ Container laboratorio-15-devops-despliegue-api-1 Started 
+Smoke test falló para lab15-v1-3ffa9d5
+Rollback a lab15-v1-3ffa9d5
+ Container laboratorio-15-devops-despliegue-api-1 Recreate 
+ Container laboratorio-15-devops-despliegue-api-1 Recreated 
+ Container laboratorio-15-devops-despliegue-api-1 Starting 
+ Container laboratorio-15-devops-despliegue-api-1 Started 
+La versión anterior lab15-v1-3ffa9d5 no pasó el smoke test.
+
+===== deploy.sh verde tras reconstrucción sin cache =====
+Construyendo localhost:5000/pagosya-api:lab15-v1b-3ffa9d5
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  3.584kB
+Step 1/7 : FROM python:3.11-slim
+ ---> da047cb8f9d1
+Step 2/7 : ARG APP_VERSION=dev
+ ---> Running in 0f7615d95382
+ ---> Removed intermediate container 0f7615d95382
+ ---> 5e3df7e0a180
+Step 3/7 : WORKDIR /app
+ ---> Running in cd09f136e823
+ ---> Removed intermediate container cd09f136e823
+ ---> 1ee0d8fce513
+Step 4/7 : COPY app.py .
+ ---> 4061e0c42706
+Step 5/7 : RUN echo "$APP_VERSION" > VERSION
+ ---> Running in 4a086539a3ec
+ ---> Removed intermediate container 4a086539a3ec
+ ---> 77ed5324b455
+Step 6/7 : EXPOSE 8000
+ ---> Running in 77daad1c5156
+ ---> Removed intermediate container 77daad1c5156
+ ---> 5f556e6a3353
+Step 7/7 : CMD ["python", "app.py"]
+ ---> Running in 2b8ffac25a93
+ ---> Removed intermediate container 2b8ffac25a93
+ ---> 8b33836bc838
+Successfully built 8b33836bc838
+Successfully tagged localhost:5000/pagosya-api:lab15-v1b-3ffa9d5
+The push refers to repository [localhost:5000/pagosya-api]
+0526d5e29bf3: Layer already exists
+41e7217c2e50: Layer already exists
+da88b5075001: Pushed
+967bbe14f74b: Pushed
+758ae860e4f1: Pushed
+6b37362b3da7: Layer already exists
+58abdd9670ca: Layer already exists
+lab15-v1b-3ffa9d5: digest: sha256:8b33836bc8387b16954e4896de093d4b08b50eb8a987f5fcefdd4138a8bad0f5 size: 1830
+ Container laboratorio-15-devops-despliegue-api-1 Recreate 
+ Container laboratorio-15-devops-despliegue-api-1 Recreated 
+ Container laboratorio-15-devops-despliegue-api-1 Starting 
+ Container laboratorio-15-devops-despliegue-api-1 Started 
+OK lab15-v1b-3ffa9d5
+Salida deploy verde: 0
+last-good tras verde: lab15-v1b-3ffa9d5
+Smoke verde: PagosYA api lab15-v1b-3ffa9d5
+
+===== deploy.sh con fallo y rollback automático =====
+Construyendo localhost:5000/pagosya-api:lab15-script-falla-2
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  3.584kB
+Step 1/7 : FROM python:3.11-slim
+ ---> da047cb8f9d1
+Step 2/7 : ARG APP_VERSION=dev
+ ---> Running in 8d06a85ba5b3
+ ---> Removed intermediate container 8d06a85ba5b3
+ ---> 0f22a4d94dc3
+Step 3/7 : WORKDIR /app
+ ---> Running in 79e33233f6a4
+ ---> Removed intermediate container 79e33233f6a4
+ ---> 3419d7ccfef9
+Step 4/7 : COPY app.py .
+ ---> afc43ffaaa95
+Step 5/7 : RUN echo "$APP_VERSION" > VERSION
+ ---> Running in fa2b6cf12498
+ ---> Removed intermediate container fa2b6cf12498
+ ---> e44edbd47b31
+Step 6/7 : EXPOSE 8000
+ ---> Running in 20a0c63d9bfe
+ ---> Removed intermediate container 20a0c63d9bfe
+ ---> 5fe48023f1d7
+Step 7/7 : CMD ["python", "app.py"]
+ ---> Running in 625207d10d30
+ ---> Removed intermediate container 625207d10d30
+ ---> 3b21b85a4115
+Successfully built 3b21b85a4115
+Successfully tagged localhost:5000/pagosya-api:lab15-script-falla-2
+The push refers to repository [localhost:5000/pagosya-api]
+0526d5e29bf3: Layer already exists
+58abdd9670ca: Layer already exists
+41e7217c2e50: Layer already exists
+6b37362b3da7: Layer already exists
+d4c1c015d0c8: Pushed
+ad57901f0b67: Pushed
+4065083187c6: Pushed
+lab15-script-falla-2: digest: sha256:3b21b85a4115f07e735bedc5924fd61e20362e72a074a05f8e4c637b851a84fe size: 1830
+ Container laboratorio-15-devops-despliegue-api-1 Recreate 
+ Container laboratorio-15-devops-despliegue-api-1 Recreated 
+ Container laboratorio-15-devops-despliegue-api-1 Starting 
+ Container laboratorio-15-devops-despliegue-api-1 Started 
+Smoke test falló para lab15-script-falla-2
+Rollback a lab15-v1b-3ffa9d5
+ Container laboratorio-15-devops-despliegue-api-1 Recreate 
+ Container laboratorio-15-devops-despliegue-api-1 Recreated 
+ Container laboratorio-15-devops-despliegue-api-1 Starting 
+ Container laboratorio-15-devops-despliegue-api-1 Started 
+Rollback OK: lab15-v1b-3ffa9d5
+Salida deploy con fallo: 1
+
+===== Estado final restaurado =====
+Smoke final: PagosYA api lab15-v1b-3ffa9d5
+Health final: ok
+
+last-good final: lab15-v1b-3ffa9d5
+NAME                                     IMAGE                                          COMMAND           SERVICE   CREATED         STATUS                  PORTS
+laboratorio-15-devops-despliegue-api-1   localhost:5000/pagosya-api:lab15-v1b-3ffa9d5   "python app.py"   api       2 seconds ago   Up Less than a second   0.0.0.0:8080->8000/tcp, [::]:8080->8000/tcp
+Tags finales: {"name":"pagosya-api","tags":["lab15-v1-3ffa9d5","lab15-v2-puerto9000","lab15-v1b-3ffa9d5","lab15-script-falla-2"]}
+
+Catálogo final: {"repositories":["pagosya-api"]}
+
+
+===== Corrección del tag inicial sobreescrito durante la prueba =====
+The push refers to repository [localhost:5000/pagosya-api]
+41e7217c2e50: Layer already exists
+58abdd9670ca: Layer already exists
+6b37362b3da7: Layer already exists
+da88b5075001: Layer already exists
+967bbe14f74b: Layer already exists
+758ae860e4f1: Layer already exists
+0526d5e29bf3: Layer already exists
+lab15-v1-3ffa9d5: digest: sha256:8b33836bc8387b16954e4896de093d4b08b50eb8a987f5fcefdd4138a8bad0f5 size: 1830
+http.server.HTTPServer(("0.0.0.0", 8000), Handler).serve_forever()
+lab15-v1b-3ffa9d5
+App que queda activa: PagosYA api lab15-v1b-3ffa9d5
+Health: ok
+
+Tags corregidos: {"name":"pagosya-api","tags":["lab15-v1-3ffa9d5","lab15-v2-puerto9000","lab15-v1b-3ffa9d5","lab15-script-falla-2"]}
+
+Catálogo: {"repositories":["pagosya-api"]}
+
