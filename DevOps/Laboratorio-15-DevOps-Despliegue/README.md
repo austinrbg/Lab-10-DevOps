@@ -471,6 +471,10 @@ docker rm -f registry
 7. **Reto de Actions**: el `.yml`, una ejecución en verde y otra en rojo, y la
    explicación de cada `TODO`.
 
+La plantilla consolidada está en [`ENTREGA_LAB15.md`](ENTREGA_LAB15.md), y el
+pipeline local con rollback automático está en [`deploy.sh`](deploy.sh). Las
+salidas que dependen de Docker se completan al ejecutar el laboratorio.
+
 > Se evalúa la explicación de red, no la memorización: quien pega los comandos
 > pero no sabe qué puerto abrió, no aprueba.
 
