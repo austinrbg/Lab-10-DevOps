@@ -421,6 +421,18 @@ error del job dice el paso y la línea.
 
 Entregable: el `.yml` en el repo, el enlace a una ejecución en verde y otra en
 rojo, y una línea por cada `TODO` explicando qué pusiste y por qué.
+### Implementación en este repositorio
+
+El workflow está en [`../../.github/workflows/pagosya.yml`](../../.github/workflows/pagosya.yml), en la raíz del repositorio, que es donde GitHub Actions descubre los workflows.
+
+- `push` en `main` inicia el job; también se incluye `master`, la rama actual de este repositorio. `concurrency` mantiene un solo despliegue activo por rama.
+- El login usa `docker/login-action` con `github.actor` y `secrets.GITHUB_TOKEN`. El permiso `packages: write` permite publicar en GHCR sin crear un token personal ni guardar secretos manuales.
+- El tag se obtiene de `GITHUB_SHA` y se recorta a siete caracteres; ese mismo valor se hornea como `APP_VERSION` en la imagen.
+- El runner construye y ejecuta la imagen en el puerto `8080`, espera hasta 30 segundos y valida `/health` y la versión servida. Un fallo retorna código distinto de cero y marca el job en rojo.
+- `docker push` corre después del smoke test y solo si los pasos anteriores terminaron bien. Así no se publica una imagen que no pasó la comprobación.
+- Se usa GHCR (`ghcr.io`) porque el `localhost:5000` del laboratorio existe solo en la máquina local y no está disponible desde el runner de GitHub.
+
+Para completar la evidencia de entrega, después de subir el cambio al repositorio agrega los enlaces a una ejecución verde y otra roja. La ejecución roja se obtiene temporalmente haciendo fallar el smoke test y luego restaurando el workflow.
 
 ---
 
@@ -461,3 +473,4 @@ docker rm -f registry
 
 > Se evalúa la explicación de red, no la memorización: quien pega los comandos
 > pero no sabe qué puerto abrió, no aprueba.
+

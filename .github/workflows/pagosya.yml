@@ -1,0 +1,74 @@
+name: PagosYA CI/CD
+
+on:
+  push:
+    branches: [main, master]
+
+concurrency:
+  group: pagosya-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build-test-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Preparar tag e imagen
+        id: image
+        shell: bash
+        run: |
+          echo "tag=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Iniciar sesión en GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construir imagen
+        run: >-
+          docker build
+          --build-arg APP_VERSION=${{ steps.image.outputs.tag }}
+          --tag ${{ steps.image.outputs.image }}:${{ steps.image.outputs.tag }}
+          DevOps/Laboratorio-15-DevOps-Despliegue/app/
+
+      - name: Iniciar contenedor para smoke test
+        run: >-
+          docker run --detach --name pagosya
+          --publish 8080:8000
+          ${{ steps.image.outputs.image }}:${{ steps.image.outputs.tag }}
+
+      - name: Smoke test
+        shell: bash
+        run: |
+          for attempt in {1..30}; do
+            if curl --fail --silent http://localhost:8080/health; then
+              echo
+              curl --fail --silent http://localhost:8080/ | grep -F "PagosYA api ${{ steps.image.outputs.tag }}"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "PagosYA no respondió correctamente en localhost:8080" >&2
+          docker logs pagosya || true
+          exit 1
+
+      - name: Publicar imagen en GHCR
+        if: success()
+        run: docker push ${{ steps.image.outputs.image }}:${{ steps.image.outputs.tag }}
+
+      - name: Limpiar contenedor de prueba
+        if: always()
+        run: docker rm --force pagosya || true
