@@ -56,7 +56,7 @@ jobs:
           for attempt in {1..30}; do
             if curl --fail --silent http://localhost:8080/health; then
               echo
-              curl --fail --silent http://localhost:8080/ | grep -F "PagosYA api ${{ steps.image.outputs.tag }}"
+              curl --fail --silent http://localhost:8080/ | grep -F "PagosYA api intentional-smoke-failure"
               exit 0
             fi
             sleep 1
@@ -72,3 +72,4 @@ jobs:
       - name: Limpiar contenedor de prueba
         if: always()
         run: docker rm --force pagosya || true
+
