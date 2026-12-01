@@ -1,22 +1,6 @@
-# Artefactos generados por run-demo.sh (se crean en clase, no se versionan)
-_archivo-Laboratorios-antiguos/Laboratorio-7-9-Casos-PagosYA/demo/privkey.pem
-_archivo-Laboratorios-antiguos/Laboratorio-7-9-Casos-PagosYA/demo/server.crt
-_archivo-Laboratorios-antiguos/Laboratorio-7-9-Casos-PagosYA/demo/html/
-
-# Python
-__pycache__/
-*.pyc
-
-# Paquete de instalación grande (supera el límite de 100 MB por archivo de GitHub)
-Laboratorio-6-9-Casos-Ecosistema/64bit.7z
-
-# Archivos de bloqueo de LibreOffice/Office
-.~*
-
-# Instalador ajeno al curso
-/installer.sh
-# Guiones docentes de DevOps (no se publican con el material del estudiante)
-DevOps/DOCENTE/
-
-# Estado del despliegue que se genera al correr el Laboratorio 15
+# Estado temporal del despliegue
 DevOps/Laboratorio-15-DevOps-Despliegue/.last-good
+
+# Artefactos de Python
+__pycache__/
+*.py[cod]
