@@ -1,6 +1,6 @@
 # Entrega — Laboratorio 15: PagosYA y despliegue
 
-**Estudiante:** ____________________  
+**Estudiante:** Austin Bernal (8-1017-760)  
 **Fecha de ejecución local:** 2026-12-01 (CachyOS, Docker Engine 29.9.3, Compose v2 5.7.0)
 **Entorno:** CachyOS Linux, Bash
 
